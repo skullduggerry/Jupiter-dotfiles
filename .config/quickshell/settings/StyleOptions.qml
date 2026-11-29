@@ -91,12 +91,10 @@ Column {
                         onPicked: light => Theme.apply(light ? Theme.lightTheme : Theme.darkTheme)
                     }
 
-                    Text {
+                    ShellText {
                         anchors.verticalCenter: parent.verticalCenter
                         text: Theme.error !== "" ? Theme.error : Theme.applying ? "Applying…" : Theme.theme
-                        textFormat: Text.PlainText
                         color: Theme.error !== "" ? Colors.status.error : Colors.text.muted
-                        font.family: Style.text.font
                         font.pixelSize: Style.text.smallSize
                     }
                 }
@@ -216,12 +214,11 @@ Column {
                         onPicked: name => Theme.setBlurVariant(name)
                     }
 
-                    Text {
+                    ShellText {
                         width: parent.width
                         wrapMode: Text.WordWrap
                         text: Colors.base.variant.about + (Colors.base.variant.animated ? " Redrawn every frame, so it costs GPU time while anything blurred is on screen." : "")
                         color: Colors.text.muted
-                        font.family: Style.text.font
                         font.pixelSize: Style.text.smallSize
                     }
 
@@ -249,13 +246,12 @@ Column {
                         onMoved: position => Theme.setBlurSize(Math.round(Style.blur.least + position * (Style.blur.most - Style.blur.least)))
                     }
 
-                    Text {
+                    ShellText {
                         width: Style.settings.labelWidth
                         anchors.verticalCenter: parent.verticalCenter
                         horizontalAlignment: Text.AlignRight
                         text: Theme.blurSize
                         color: Colors.text.muted
-                        font.family: Style.text.font
                         font.pixelSize: Style.text.smallSize
                     }
                 }
@@ -286,13 +282,12 @@ Column {
                             onMoved: position => Theme.setBlurOption(option.modelData.key, root.snapped(option.modelData, option.modelData.least + position * option.range))
                         }
 
-                        Text {
+                        ShellText {
                             width: Style.settings.labelWidth
                             anchors.verticalCenter: parent.verticalCenter
                             horizontalAlignment: Text.AlignRight
                             text: root.formatted(option.modelData, option.current)
                             color: Colors.text.muted
-                            font.family: Style.text.font
                             font.pixelSize: Style.text.smallSize
                         }
                     }
@@ -334,23 +329,21 @@ Column {
                             onMoved: position => Theme.setTint(Colors.light, Math.round((Colors.tintLeast + position * (Colors.tintMost - Colors.tintLeast)) * 100) / 100)
                         }
 
-                        Text {
+                        ShellText {
                             width: Style.settings.labelWidth
                             anchors.verticalCenter: parent.verticalCenter
                             horizontalAlignment: Text.AlignRight
                             text: root.percent(Colors.base.glassFloor)
                             color: Colors.text.muted
-                            font.family: Style.text.font
                             font.pixelSize: Style.text.smallSize
                         }
                     }
 
-                    Text {
+                    ShellText {
                         width: parent.width
                         wrapMode: Text.WordWrap
                         text: root.tintText
                         color: Colors.text.muted
-                        font.family: Style.text.font
                         font.pixelSize: Style.text.smallSize
                     }
                 }

@@ -95,11 +95,10 @@ Rectangle {
         }
     }
 
-    Text {
+    ShellText {
         visible: root.recording || root.parts.length === 0
         text: root.recording ? "Press the keys…" : "Click to record"
         color: Colors.text.muted
-        font.family: Style.text.font
         font.pixelSize: Style.text.smallSize
 
         anchors {

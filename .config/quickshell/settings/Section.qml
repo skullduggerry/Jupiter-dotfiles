@@ -10,10 +10,9 @@ Column {
 
     spacing: Style.bar.spacing
 
-    Text {
+    ShellText {
         text: root.title
         color: Colors.text.muted
-        font.family: Style.text.font
         font.pixelSize: Style.text.smallSize
         font.weight: Font.Medium
     }

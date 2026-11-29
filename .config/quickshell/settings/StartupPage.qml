@@ -130,95 +130,71 @@ ScrollPage {
     Section {
         title: "STARTED BY HYPRLAND"
 
-        Card {
+        FormCard {
             width: root.columnWidth
-            height: sessionRows.implicitHeight + Style.bar.padding * 2
 
-            Column {
-                id: sessionRows
+            Repeater {
+                model: root.session
 
-                spacing: Style.bar.spacing
+                delegate: Item {
+                    id: entry
 
-                anchors {
-                    top: parent.top
-                    left: parent.left
-                    right: parent.right
-                    margins: Style.bar.padding
-                }
+                    required property var modelData
 
-                Repeater {
-                    model: root.session
+                    width: parent ? parent.width : implicitWidth
+                    height: entryText.implicitHeight
 
-                    delegate: Item {
-                        id: entry
+                    Column {
+                        id: entryText
 
-                        required property var modelData
+                        spacing: Style.widgets.spacing
 
-                        width: sessionRows.width
-                        height: entryText.implicitHeight
-
-                        Column {
-                            id: entryText
-
-                            spacing: Style.widgets.spacing
-
-                            anchors {
-                                left: parent.left
-                                right: command.left
-                                rightMargin: Style.bar.spacing
-                            }
-
-                            Text {
-                                width: parent.width
-                                text: entry.modelData.name
-                                textFormat: Text.PlainText
-                                color: Colors.text.base
-                                font.family: Style.text.font
-                                font.pixelSize: Style.text.size
-                                elide: Text.ElideRight
-                            }
-
-                            Text {
-                                width: parent.width
-                                text: entry.modelData.about
-                                textFormat: Text.PlainText
-                                color: Colors.text.muted
-                                font.family: Style.text.font
-                                font.pixelSize: Style.text.smallSize
-                                elide: Text.ElideRight
-                            }
+                        anchors {
+                            left: parent.left
+                            right: command.left
+                            rightMargin: Style.bar.spacing
                         }
 
-                        Text {
-                            id: command
+                        ShellText {
+                            width: parent.width
+                            text: entry.modelData.name
+                            elide: Text.ElideRight
+                        }
 
-                            width: Math.min(implicitWidth, entry.width * Style.settings.detailShare)
-                            text: entry.modelData.command
-                            textFormat: Text.PlainText
+                        ShellText {
+                            width: parent.width
+                            text: entry.modelData.about
                             color: Colors.text.muted
-                            font.family: Style.text.font
                             font.pixelSize: Style.text.smallSize
-                            elide: Text.ElideMiddle
-                            horizontalAlignment: Text.AlignRight
+                            elide: Text.ElideRight
+                        }
+                    }
 
-                            anchors {
-                                right: parent.right
-                                top: parent.top
-                            }
+                    ShellText {
+                        id: command
+
+                        width: Math.min(implicitWidth, entry.width * Style.settings.detailShare)
+                        text: entry.modelData.command
+                        color: Colors.text.muted
+                        font.pixelSize: Style.text.smallSize
+                        elide: Text.ElideMiddle
+                        horizontalAlignment: Text.AlignRight
+
+                        anchors {
+                            right: parent.right
+                            top: parent.top
                         }
                     }
                 }
+            }
 
-                Text {
-                    visible: root.session.length === 0
-                    width: parent.width
-                    text: root.sessionError !== "" ? root.sessionError : "Reading Hyprland's config…"
-                    textFormat: Text.PlainText
-                    color: root.sessionError !== "" ? Colors.status.error : Colors.text.muted
-                    font.family: Style.text.font
-                    font.pixelSize: Style.text.smallSize
-                    wrapMode: Text.Wrap
-                }
+            ShellText {
+                visible: root.session.length === 0
+                width: parent.width
+                text: root.sessionError !== "" ? root.sessionError : "Reading Hyprland's config…"
+                color: root.sessionError !== "" ? Colors.status.error : Colors.text.muted
+                font.pixelSize: Style.text.smallSize
+                wrapMode: Text.Wrap
             }
         }
 
@@ -233,126 +209,105 @@ ScrollPage {
     Section {
         title: "APPS"
 
-        Card {
+        FormCard {
             width: root.columnWidth
-            height: appRows.implicitHeight + Style.bar.padding * 2
 
-            Column {
-                id: appRows
+            Repeater {
+                model: root.apps
 
-                spacing: Style.bar.spacing
+                delegate: Item {
+                    id: app
 
-                anchors {
-                    top: parent.top
-                    left: parent.left
-                    right: parent.right
-                    margins: Style.bar.padding
-                }
+                    required property var modelData
 
-                Repeater {
-                    model: root.apps
+                    width: parent ? parent.width : implicitWidth
+                    height: Math.max(appText.implicitHeight, Style.popup.itemHeight)
 
-                    delegate: Item {
-                        id: app
+                    IconImage {
+                        id: appIcon
 
-                        required property var modelData
+                        implicitSize: Style.settings.appIconSize
+                        source: Quickshell.iconPath(app.modelData.icon, "application-x-executable")
 
-                        width: appRows.width
-                        height: Math.max(appText.implicitHeight, Style.popup.itemHeight)
+                        anchors {
+                            left: parent.left
+                            verticalCenter: parent.verticalCenter
+                        }
+                    }
 
-                        IconImage {
-                            id: appIcon
+                    Column {
+                        id: appText
 
-                            implicitSize: Style.settings.appIconSize
-                            source: Quickshell.iconPath(app.modelData.icon, "application-x-executable")
+                        spacing: Style.widgets.spacing
 
-                            anchors {
-                                left: parent.left
-                                verticalCenter: parent.verticalCenter
-                            }
+                        anchors {
+                            left: appIcon.right
+                            right: controls.left
+                            leftMargin: Style.bar.spacing
+                            rightMargin: Style.bar.spacing
+                            verticalCenter: parent.verticalCenter
                         }
 
-                        Column {
-                            id: appText
-
-                            spacing: Style.widgets.spacing
-
-                            anchors {
-                                left: appIcon.right
-                                right: controls.left
-                                leftMargin: Style.bar.spacing
-                                rightMargin: Style.bar.spacing
-                                verticalCenter: parent.verticalCenter
-                            }
-
-                            Text {
-                                width: parent.width
-                                text: app.modelData.name
-                                textFormat: Text.PlainText
-                                color: app.modelData.enabled ? Colors.text.base : Colors.text.muted
-                                font.family: Style.text.font
-                                font.pixelSize: Style.text.size
-                                elide: Text.ElideRight
-                            }
-
-                            Text {
-                                width: parent.width
-                                text: app.modelData.comment !== "" ? app.modelData.comment : app.modelData.exec
-                                textFormat: Text.PlainText
-                                color: Colors.text.muted
-                                font.family: Style.text.font
-                                font.pixelSize: Style.text.smallSize
-                                elide: Text.ElideRight
-                            }
+                        ShellText {
+                            width: parent.width
+                            text: app.modelData.name
+                            color: app.modelData.enabled ? Colors.text.base : Colors.text.muted
+                            elide: Text.ElideRight
                         }
 
-                        Row {
-                            id: controls
+                        ShellText {
+                            width: parent.width
+                            text: app.modelData.comment !== "" ? app.modelData.comment : app.modelData.exec
+                            color: Colors.text.muted
+                            font.pixelSize: Style.text.smallSize
+                            elide: Text.ElideRight
+                        }
+                    }
 
-                            spacing: Style.bar.spacing
+                    Row {
+                        id: controls
 
-                            anchors {
-                                right: parent.right
-                                verticalCenter: parent.verticalCenter
-                            }
+                        spacing: Style.bar.spacing
 
-                            Text {
-                                anchors.verticalCenter: parent.verticalCenter
-                                text: root.stateText(app.modelData)
-                                color: app.modelData.state === "failed" ? Colors.status.error : Colors.text.muted
-                                font.family: Style.text.font
-                                font.pixelSize: Style.text.smallSize
-                            }
+                        anchors {
+                            right: parent.right
+                            verticalCenter: parent.verticalCenter
+                        }
 
-                            PillButton {
-                                width: Style.settings.switchWidth
-                                text: app.modelData.enabled ? "On" : "Off"
-                                checked: app.modelData.enabled
-                                compact: true
-                                onClicked: root.change(["set", app.modelData.id, app.modelData.enabled ? "off" : "on"])
-                            }
+                        ShellText {
+                            anchors.verticalCenter: parent.verticalCenter
+                            text: root.stateText(app.modelData)
+                            color: app.modelData.state === "failed" ? Colors.status.error : Colors.text.muted
+                            font.pixelSize: Style.text.smallSize
+                        }
 
-                            // Only for an entry the user's folder alone has; a
-                            // system one is switched off instead.
-                            TextButton {
-                                visible: app.modelData.custom
-                                anchors.verticalCenter: parent.verticalCenter
-                                text: Icons.x
-                                font.family: Icons.font
-                                font.pixelSize: Style.text.size
-                                onClicked: root.change(["remove", app.modelData.id])
-                            }
+                        PillButton {
+                            width: Style.settings.switchWidth
+                            text: app.modelData.enabled ? "On" : "Off"
+                            checked: app.modelData.enabled
+                            compact: true
+                            onClicked: root.change(["set", app.modelData.id, app.modelData.enabled ? "off" : "on"])
+                        }
+
+                        // Only for an entry the user's folder alone has; a
+                        // system one is switched off instead.
+                        TextButton {
+                            visible: app.modelData.custom
+                            anchors.verticalCenter: parent.verticalCenter
+                            text: Icons.x
+                            font.family: Icons.font
+                            font.pixelSize: Style.text.size
+                            onClicked: root.change(["remove", app.modelData.id])
                         }
                     }
                 }
+            }
 
-                Text {
-                    visible: root.apps.length === 0
-                    text: "No app starts with the session"
-                    color: Colors.text.muted
-                    font.family: Style.text.font
-                    font.pixelSize: Style.text.smallSize
-                }
+            ShellText {
+                visible: root.apps.length === 0
+                text: "No app starts with the session"
+                color: Colors.text.muted
+                font.pixelSize: Style.text.smallSize
             }
         }
 
@@ -425,12 +380,8 @@ ScrollPage {
                         }
                     }
 
-                    Text {
+                    ShellText {
                         text: candidate.modelData.name
-                        textFormat: Text.PlainText
-                        color: Colors.text.base
-                        font.family: Style.text.font
-                        font.pixelSize: Style.text.size
                         elide: Text.ElideRight
 
                         anchors {

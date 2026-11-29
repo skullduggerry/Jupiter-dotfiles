@@ -24,13 +24,12 @@ FormRow {
             onMoved: position => root.moved(position)
         }
 
-        Text {
+        ShellText {
             width: Style.settings.labelWidth
             anchors.verticalCenter: parent.verticalCenter
             horizontalAlignment: Text.AlignRight
             text: root.reading
             color: Colors.text.muted
-            font.family: Style.text.font
             font.pixelSize: Style.text.smallSize
         }
     }

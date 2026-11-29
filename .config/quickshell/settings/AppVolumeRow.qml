@@ -32,15 +32,12 @@ Column {
             }
         }
 
-        Text {
+        ShellText {
             text: {
                 const name = root.properties["application.name"] || root.node.description || root.node.name;
                 const media = root.properties["media.name"] || "";
                 return media !== "" && media !== name ? name + "  ·  " + media : name;
             }
-            textFormat: Text.PlainText
-            color: Colors.text.base
-            font.family: Style.text.font
             font.pixelSize: Style.text.smallSize
             elide: Text.ElideRight
 

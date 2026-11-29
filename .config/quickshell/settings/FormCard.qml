@@ -7,6 +7,7 @@ Card {
     id: root
 
     default property alias content: column.data
+    property alias spacing: column.spacing
 
     implicitHeight: Math.ceil(column.implicitHeight) + Style.bar.padding * 2
 

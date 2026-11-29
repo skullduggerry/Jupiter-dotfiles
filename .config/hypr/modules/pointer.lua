@@ -5,12 +5,9 @@
 -- input.sensitivity is the mouse's. Hyprland has a scroll factor for every
 -- touchpad but no sensitivity, so the touchpads the shell found are given
 -- theirs by name, which comes before input.sensitivity.
-local M = {}
+local state = require("modules.state")
 
-local state = os.getenv("XDG_STATE_HOME")
-if state == nil or state == "" then
-	state = (os.getenv("HOME") or "") .. "/.local/state"
-end
+local M = {}
 
 -- Before the page kept anything: libinput's own speed, scrolling as the app
 -- asks. A speed is libinput's, from -1 to 1; a scroll multiplies.
@@ -23,15 +20,7 @@ local defaults = {
 }
 
 function M.use(settings)
-	local kept = {}
-	for key, value in pairs(defaults) do
-		kept[key] = value
-	end
-	if type(settings) == "table" then
-		for key, value in pairs(settings) do
-			kept[key] = value
-		end
-	end
+	local kept = state.over(defaults, settings)
 	hl.config({
 		input = {
 			sensitivity = kept.mouseSpeed,
@@ -44,7 +33,6 @@ function M.use(settings)
 	end
 end
 
-local ok, file = pcall(dofile, state .. "/quickshell/pointer.lua")
-M.use(ok and file or nil)
+M.use(state.kept("pointer.lua"))
 
 return M

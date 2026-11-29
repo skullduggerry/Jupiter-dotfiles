@@ -65,12 +65,9 @@ Column {
         border.width: Style.border.width
         border.color: Colors.icon.active
 
-        Text {
+        ShellText {
             anchors.centerIn: parent
             text: CalendarService.signingIn ? "Waiting for the browser…" : "Sign in with your browser"
-            color: Colors.text.base
-            font.family: Style.text.font
-            font.pixelSize: Style.text.size
         }
 
         MouseArea {
@@ -83,7 +80,7 @@ Column {
         }
     }
 
-    Text {
+    ShellText {
         width: parent.width
         text: {
             if (root.error !== "")
@@ -94,9 +91,7 @@ Column {
 
             return "Paste any page of your Nextcloud, then sign in — the browser handles SSO and the server sends back an app password. Filling the user in by hand works too, if you made an app password yourself.";
         }
-        textFormat: Text.PlainText
         color: root.error !== "" ? Colors.status.error : Colors.text.muted
-        font.family: Style.text.font
         font.pixelSize: Style.text.smallSize
         wrapMode: Text.Wrap
     }

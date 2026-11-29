@@ -45,12 +45,10 @@ Rectangle {
         }
 
         // Three to a row, "Do Not Disturb" needs two lines.
-        Text {
+        ShellText {
             anchors.horizontalCenter: parent.horizontalCenter
             width: root.width - Style.widgets.padding * 2
             text: root.label
-            color: Colors.text.base
-            font.family: Style.text.font
             font.pixelSize: Style.text.smallSize
             horizontalAlignment: Text.AlignHCenter
             wrapMode: Text.WordWrap

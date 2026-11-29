@@ -18,13 +18,11 @@ ScrollPage {
 
     Component.onCompleted: Tablet.refresh()
 
-    Text {
+    ShellText {
         width: root.columnWidth
         wrapMode: Text.WordWrap
         text: Tablet.tablet !== null ? `${Tablet.tablet.name}, ${Tablet.tablet.width} × ${Tablet.tablet.height} mm` : "Connect tablet to apply settings."
-        textFormat: Text.PlainText
         color: Colors.text.muted
-        font.family: Style.text.font
         font.pixelSize: Style.text.smallSize
     }
 
@@ -177,14 +175,12 @@ ScrollPage {
                             onRecorded: keys => Tablet.setButton(key.index, "keys:" + keys)
                         }
 
-                        Text {
+                        ShellText {
                             visible: key.custom && key.action !== "keys:" && !shortcut.recording
                             width: parent.width
                             wrapMode: Text.WordWrap
                             text: key.bound !== "" ? "Your keybind: " + key.bound : "Sent to the focused window"
-                            textFormat: Text.PlainText
                             color: Colors.text.muted
-                            font.family: Style.text.font
                             font.pixelSize: Style.text.smallSize
                         }
                     }
@@ -192,7 +188,7 @@ ScrollPage {
             }
         }
 
-        Text {
+        ShellText {
             width: root.columnWidth
             wrapMode: Text.WordWrap
             text: {
@@ -203,7 +199,6 @@ ScrollPage {
                 return "Overrides the default shortcuts";
             }
             color: Tablet.pad !== null && !Tablet.pad.readable ? Colors.status.error : Colors.text.muted
-            font.family: Style.text.font
             font.pixelSize: Style.text.smallSize
         }
     }

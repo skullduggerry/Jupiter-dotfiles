@@ -43,10 +43,8 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
         }
 
-        Text {
+        ShellText {
             text: root.percent
-            color: Colors.text.base
-            font.family: Style.text.font
             font.pixelSize: Style.text.smallSize
             anchors.verticalCenter: parent.verticalCenter
         }

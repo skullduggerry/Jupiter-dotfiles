@@ -22,15 +22,16 @@ set -euo pipefail
 export PATH="$HOME/.cargo/bin:$PATH"
 
 dir=$(dirname "$(readlink -f "$0")")
-state=${XDG_STATE_HOME:-$HOME/.local/state}/wallust/theme
+state=${XDG_STATE_HOME:-$HOME/.local/state}
+last=$state/wallust/theme
 default=${WALLUST_THEME:-Oxocarbon-Dark}
 
 shell_only=0
-if [[ $# -eq 0 && -z ${WALLUST_THEME:-} && -f $state ]]; then
+if [[ $# -eq 0 && -z ${WALLUST_THEME:-} && -f $last ]]; then
     {
         read -r theme || true
         read -r scope || true
-    } <"$state"
+    } <"$last"
     # An empty file, as a cut-off write leaves, would stop every login's run.
     theme=${theme:-$default}
     [[ $scope == shell-only ]] && shell_only=1
@@ -68,7 +69,7 @@ else
     mkdir "$config/templates"
     ln -s "$dir"/templates/* "$config/templates/"
     rm "$config/templates/appearance.jinja"
-    python3 "$dir/appearance.py" "${XDG_STATE_HOME:-$HOME/.local/state}/quickshell/appearance.json" \
+    python3 "$dir/appearance.py" "$state/quickshell/appearance.json" \
         >"$config/templates/appearance.jinja"
     ln -s "$dir/colorschemes" "$dir/wallust.toml" "$config/"
     args+=(-d "$config")
@@ -105,7 +106,7 @@ if ((! shell_only)); then
     if [[ -x $home/activate ]]; then
         generation=$home
         [[ -x $home/specialisation/$theme/activate ]] && generation=$home/specialisation/$theme
-        current=${XDG_STATE_HOME:-$HOME/.local/state}/home-manager/gcroots/current-home
+        current=$state/home-manager/gcroots/current-home
         if [[ $(readlink -f "$generation") != "$(readlink -f "$current")" ]]; then
             # A config the app wrote itself is kept beside it, as at boot.
             HOME_MANAGER_BACKUP_EXT=before-stylix "$generation/activate" >/dev/null ||
@@ -114,7 +115,7 @@ if ((! shell_only)); then
     fi
 fi
 
-mkdir -p "$(dirname "$state")"
+mkdir -p "$(dirname "$last")"
 # Whole or not at all: the next login reads it.
-printf '%s\n%s\n' "$theme" "$( ((shell_only)) && echo shell-only || echo all)" >"$state.new"
-mv "$state.new" "$state"
+printf '%s\n%s\n' "$theme" "$( ((shell_only)) && echo shell-only || echo all)" >"$last.new"
+mv "$last.new" "$last"

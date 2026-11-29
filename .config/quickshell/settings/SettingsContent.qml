@@ -168,12 +168,10 @@ FocusScope {
             left: parent.left
         }
 
-        Text {
+        ShellText {
             id: title
 
             text: "Settings"
-            color: Colors.text.base
-            font.family: Style.text.font
             font.pixelSize: Style.text.largeSize
             font.weight: Font.Bold
 
@@ -257,11 +255,9 @@ FocusScope {
                     }
                 }
 
-                Text {
+                ShellText {
                     text: entry.modelData.title
                     color: entry.selected ? Colors.text.base : Colors.text.muted
-                    font.family: Style.text.font
-                    font.pixelSize: Style.text.size
                     font.weight: entry.selected ? Font.Medium : Font.Normal
                     elide: Text.ElideRight
 
@@ -291,14 +287,12 @@ FocusScope {
             }
         }
 
-        Text {
+        ShellText {
             anchors.horizontalCenter: entries.horizontalCenter
             anchors.top: entries.top
             visible: entries.count === 0
             text: "No setting matches"
             color: Colors.text.muted
-            font.family: Style.text.font
-            font.pixelSize: Style.text.size
         }
     }
 
@@ -327,12 +321,10 @@ FocusScope {
             right: parent.right
         }
 
-        Text {
+        ShellText {
             id: pageTitle
 
             text: root.current.title
-            color: Colors.text.base
-            font.family: Style.text.font
             font.pixelSize: Style.text.largeSize
             font.weight: Font.Bold
 

@@ -20,7 +20,6 @@ Item {
     implicitHeight: Style.pager.height
     property real swipeTravel: 0
     property bool swipePaged: false
-    property bool counted: false
 
     // The first page of a gesture lands almost at once; holding the swipe keeps
     // paging, but every page after the first costs a lot more travel, so a flick
@@ -74,21 +73,10 @@ Item {
         }
     }
 
-    // Tell the OSD that these panels are already on screen. Kept idempotent
-    // because the dropdown's Loader destroys this while `active` is still true.
-    function syncViewer() {
-        if (root.active === root.counted)
-            return;
-
-        OsdState.viewers += root.active ? 1 : -1;
-        root.counted = root.active;
-    }
-
-    onActiveChanged: root.syncViewer()
-    Component.onCompleted: root.syncViewer()
-    Component.onDestruction: {
-        if (root.counted)
-            OsdState.viewers -= 1;
+    // Tell the OSD that these panels are already on screen.
+    ViewerCount {
+        shown: root.active
+        onCount: by => OsdState.viewers += by
     }
 
     Connections {

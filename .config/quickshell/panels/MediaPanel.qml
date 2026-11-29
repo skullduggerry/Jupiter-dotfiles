@@ -15,11 +15,9 @@ PanelFrame {
     implicitHeight: root.chromeHeight + body.implicitHeight
 
     title: "Media"
-    trailing: Text {
+    trailing: ShellText {
         text: root.player?.identity ?? ""
-        textFormat: Text.PlainText
         color: Colors.text.muted
-        font.family: Style.text.font
         font.pixelSize: Style.text.smallSize
     }
 
@@ -43,37 +41,29 @@ PanelFrame {
                 anchors.verticalCenter: parent.verticalCenter
                 width: parent.width - Style.media.artSize - parent.spacing
 
-                Text {
+                ShellText {
                     width: parent.width
                     text: root.player?.trackTitle ?? ""
-                    textFormat: Text.PlainText
-                    color: Colors.text.base
-                    font.family: Style.text.font
-                    font.pixelSize: Style.text.size
                     font.weight: Font.Medium
                     wrapMode: Text.Wrap
                     maximumLineCount: 2
                     elide: Text.ElideRight
                 }
 
-                Text {
+                ShellText {
                     width: parent.width
                     visible: text !== ""
                     text: root.player?.trackArtist ?? ""
-                    textFormat: Text.PlainText
                     color: Colors.text.muted
-                    font.family: Style.text.font
                     font.pixelSize: Style.text.smallSize
                     elide: Text.ElideRight
                 }
 
-                Text {
+                ShellText {
                     width: parent.width
                     visible: text !== ""
                     text: root.player?.trackAlbum ?? ""
-                    textFormat: Text.PlainText
                     color: Colors.text.muted
-                    font.family: Style.text.font
                     font.pixelSize: Style.text.smallSize
                     elide: Text.ElideRight
                 }

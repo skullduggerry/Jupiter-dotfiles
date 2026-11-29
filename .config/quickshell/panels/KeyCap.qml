@@ -14,13 +14,11 @@ Rectangle {
     border.width: Style.border.width
     border.color: Colors.base.border
 
-    Text {
+    ShellText {
         id: label
 
         anchors.centerIn: parent
         text: root.modelData
-        color: Colors.text.base
-        font.family: Style.text.font
         font.pixelSize: Style.text.smallSize
     }
 }

@@ -64,11 +64,9 @@ Item {
                 }
             }
 
-            Text {
+            ShellText {
                 text: root.modelData.appName
-                textFormat: Text.PlainText
                 color: root.urgent ? Colors.notification.urgent : Colors.text.muted
-                font.family: Style.text.font
                 font.pixelSize: Style.text.smallSize
                 elide: Text.ElideRight
 
@@ -98,24 +96,19 @@ Item {
             }
         }
 
-        Text {
+        ShellText {
             width: parent.width
             visible: root.modelData.summary !== ""
             text: root.modelData.summary
-            textFormat: Text.PlainText
-            color: Colors.text.base
-            font.family: Style.text.font
-            font.pixelSize: Style.text.size
             elide: Text.ElideRight
         }
 
-        Text {
+        ShellText {
             width: parent.width
             visible: root.modelData.body !== ""
             // Basic markup, as the server advertises, but no image.
             text: NotificationService.withoutImages(root.modelData.body)
             color: Colors.text.muted
-            font.family: Style.text.font
             font.pixelSize: Style.text.smallSize
             textFormat: Text.StyledText
             wrapMode: Text.Wrap
@@ -142,14 +135,11 @@ Item {
                     border.width: Style.border.width
                     border.color: Colors.base.border
 
-                    Text {
+                    ShellText {
                         id: actionLabel
 
                         anchors.centerIn: parent
                         text: action.modelData.text
-                        textFormat: Text.PlainText
-                        color: Colors.text.base
-                        font.family: Style.text.font
                         font.pixelSize: Style.text.smallSize
                     }
 

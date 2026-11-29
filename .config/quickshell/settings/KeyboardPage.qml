@@ -101,126 +101,109 @@ ScrollPage {
     Section {
         title: "LAYOUTS"
 
-        Card {
+        FormCard {
             width: root.columnWidth
-            height: layoutRows.implicitHeight + Style.bar.padding * 2
+            spacing: Style.widgets.spacing
 
-            Column {
-                id: layoutRows
+            Repeater {
+                model: KeyboardLayout.codes
 
-                spacing: Style.widgets.spacing
+                delegate: Rectangle {
+                    id: layout
 
-                anchors {
-                    top: parent.top
-                    left: parent.left
-                    right: parent.right
-                    margins: Style.bar.padding
-                }
+                    required property string modelData
+                    required property int index
+                    readonly property bool inUse: layout.index === KeyboardLayout.index
 
-                Repeater {
-                    model: KeyboardLayout.codes
+                    width: parent ? parent.width : implicitWidth
+                    height: Style.settings.itemHeight
+                    radius: Style.popup.rowRadius
+                    color: layoutArea.containsMouse && !layout.inUse ? Colors.base.hover : "transparent"
 
-                    delegate: Rectangle {
-                        id: layout
+                    Icon {
+                        id: radio
 
-                        required property string modelData
-                        required property int index
-                        readonly property bool inUse: layout.index === KeyboardLayout.index
+                        text: layout.inUse ? Icons.circleDot : Icons.circle
+                        color: layout.inUse ? Colors.accent.primary : Colors.text.muted
+                        font.pixelSize: Style.text.size
 
-                        width: layoutRows.width
-                        height: Style.settings.itemHeight
-                        radius: Style.popup.rowRadius
-                        color: layoutArea.containsMouse && !layout.inUse ? Colors.base.hover : "transparent"
+                        anchors {
+                            left: parent.left
+                            leftMargin: Style.widgets.padding
+                            verticalCenter: parent.verticalCenter
+                        }
+                    }
 
-                        Icon {
-                            id: radio
+                    ShellText {
+                        text: root.nameOf(layout.modelData, KeyboardLayout.variants[layout.index] ?? "")
+                        color: layout.inUse ? Colors.text.base : Colors.text.muted
+                        elide: Text.ElideRight
 
-                            text: layout.inUse ? Icons.circleDot : Icons.circle
-                            color: layout.inUse ? Colors.accent.primary : Colors.text.muted
+                        anchors {
+                            left: radio.right
+                            right: controls.left
+                            leftMargin: Style.bar.spacing
+                            rightMargin: Style.bar.spacing
+                            verticalCenter: parent.verticalCenter
+                        }
+                    }
+
+                    MouseArea {
+                        id: layoutArea
+
+                        anchors.fill: parent
+                        hoverEnabled: true
+                        cursorShape: layout.inUse ? Qt.ArrowCursor : Qt.PointingHandCursor
+                        onClicked: {
+                            if (!layout.inUse)
+                                KeyboardLayout.select(layout.index);
+                        }
+                    }
+
+                    Row {
+                        id: controls
+
+                        spacing: Style.bar.spacing
+
+                        anchors {
+                            right: parent.right
+                            rightMargin: Style.widgets.padding
+                            verticalCenter: parent.verticalCenter
+                        }
+
+                        ShellText {
+                            anchors.verticalCenter: parent.verticalCenter
+                            text: KeyboardLayout.layouts[layout.index] ?? ""
+                            color: Colors.text.muted
+                            font.pixelSize: Style.text.smallSize
+                        }
+
+                        TextButton {
+                            visible: layout.index > 0
+                            anchors.verticalCenter: parent.verticalCenter
+                            text: Icons.chevronUp
+                            font.family: Icons.font
                             font.pixelSize: Style.text.size
-
-                            anchors {
-                                left: parent.left
-                                leftMargin: Style.widgets.padding
-                                verticalCenter: parent.verticalCenter
-                            }
+                            onClicked: root.raise(layout.index)
                         }
 
-                        Text {
-                            text: root.nameOf(layout.modelData, KeyboardLayout.variants[layout.index] ?? "")
-                            color: layout.inUse ? Colors.text.base : Colors.text.muted
-                            font.family: Style.text.font
+                        TextButton {
+                            visible: KeyboardLayout.codes.length > 1
+                            anchors.verticalCenter: parent.verticalCenter
+                            text: Icons.x
+                            font.family: Icons.font
                             font.pixelSize: Style.text.size
-                            elide: Text.ElideRight
-
-                            anchors {
-                                left: radio.right
-                                right: controls.left
-                                leftMargin: Style.bar.spacing
-                                rightMargin: Style.bar.spacing
-                                verticalCenter: parent.verticalCenter
-                            }
-                        }
-
-                        MouseArea {
-                            id: layoutArea
-
-                            anchors.fill: parent
-                            hoverEnabled: true
-                            cursorShape: layout.inUse ? Qt.ArrowCursor : Qt.PointingHandCursor
-                            onClicked: {
-                                if (!layout.inUse)
-                                    KeyboardLayout.select(layout.index);
-                            }
-                        }
-
-                        Row {
-                            id: controls
-
-                            spacing: Style.bar.spacing
-
-                            anchors {
-                                right: parent.right
-                                rightMargin: Style.widgets.padding
-                                verticalCenter: parent.verticalCenter
-                            }
-
-                            Text {
-                                anchors.verticalCenter: parent.verticalCenter
-                                text: KeyboardLayout.layouts[layout.index] ?? ""
-                                color: Colors.text.muted
-                                font.family: Style.text.font
-                                font.pixelSize: Style.text.smallSize
-                            }
-
-                            TextButton {
-                                visible: layout.index > 0
-                                anchors.verticalCenter: parent.verticalCenter
-                                text: Icons.chevronUp
-                                font.family: Icons.font
-                                font.pixelSize: Style.text.size
-                                onClicked: root.raise(layout.index)
-                            }
-
-                            TextButton {
-                                visible: KeyboardLayout.codes.length > 1
-                                anchors.verticalCenter: parent.verticalCenter
-                                text: Icons.x
-                                font.family: Icons.font
-                                font.pixelSize: Style.text.size
-                                onClicked: root.remove(layout.index)
-                            }
+                            onClicked: root.remove(layout.index)
                         }
                     }
                 }
+            }
 
-                Text {
-                    visible: KeyboardLayout.codes.length === 0
-                    text: "No keyboard"
-                    color: Colors.text.muted
-                    font.family: Style.text.font
-                    font.pixelSize: Style.text.smallSize
-                }
+            ShellText {
+                visible: KeyboardLayout.codes.length === 0
+                text: "No keyboard"
+                color: Colors.text.muted
+                font.pixelSize: Style.text.smallSize
             }
         }
 
@@ -276,11 +259,8 @@ ScrollPage {
                     radius: Style.popup.rowRadius
                     color: candidateArea.containsMouse ? Colors.base.hover : "transparent"
 
-                    Text {
+                    ShellText {
                         text: candidate.modelData.name
-                        color: Colors.text.base
-                        font.family: Style.text.font
-                        font.pixelSize: Style.text.size
                         elide: Text.ElideRight
 
                         anchors {
@@ -292,12 +272,11 @@ ScrollPage {
                         }
                     }
 
-                    Text {
+                    ShellText {
                         id: spelling
 
                         text: root.spelled(candidate.modelData)
                         color: Colors.text.muted
-                        font.family: Style.text.font
                         font.pixelSize: Style.text.smallSize
 
                         anchors {

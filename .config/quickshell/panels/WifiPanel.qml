@@ -143,13 +143,11 @@ PanelFrame {
                 leftMargin: Style.widgets.spacing
             }
 
-            Text {
+            ShellText {
                 anchors.fill: parent
                 visible: pskInput.text === ""
                 text: root.pskNetwork ? "Password for " + root.pskNetwork.name : ""
-                textFormat: Text.PlainText
                 color: Colors.text.muted
-                font.family: Style.text.font
                 font.pixelSize: Style.text.smallSize
                 elide: Text.ElideRight
                 verticalAlignment: Text.AlignVCenter
@@ -168,16 +166,14 @@ PanelFrame {
             right: parent.right
         }
 
-        Text {
+        ShellText {
             id: statusLabel
 
             anchors.bottom: parent.bottom
             width: parent.width
             visible: root.errorText !== ""
             text: root.errorText
-            textFormat: Text.PlainText
             color: Colors.status.error
-            font.family: Style.text.font
             font.pixelSize: Style.text.smallSize
             wrapMode: Text.Wrap
         }
@@ -230,12 +226,8 @@ PanelFrame {
                 }
             }
 
-            Text {
+            ShellText {
                 text: networkRow.networkName
-                textFormat: Text.PlainText
-                color: Colors.text.base
-                font.family: Style.text.font
-                font.pixelSize: Style.text.size
                 elide: Text.ElideRight
 
                 anchors {
@@ -262,13 +254,11 @@ PanelFrame {
         }
     }
 
-    Text {
+    ShellText {
         anchors.centerIn: networkList
         visible: networkList.count === 0
         text: Networking.wifiEnabled ? "No networks found" : "Wi-Fi is off"
         color: Colors.text.muted
-        font.family: Style.text.font
-        font.pixelSize: Style.text.size
     }
 
     trailing: [

@@ -27,13 +27,11 @@ PanelFrame {
         }
     }
 
-    Text {
+    ShellText {
         anchors.centerIn: entries
         visible: entries.count === 0
         text: NotificationService.doNotDisturb ? "Do not disturb" : "No notifications"
         color: Colors.text.muted
-        font.family: Style.text.font
-        font.pixelSize: Style.text.size
     }
 
     trailing: TextButton {

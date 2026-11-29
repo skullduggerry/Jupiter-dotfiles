@@ -34,13 +34,12 @@ Row {
         onMoved: position => root.moved(position)
     }
 
-    Text {
+    ShellText {
         width: Style.popup.rowIconWidth * 2
         anchors.verticalCenter: parent.verticalCenter
         horizontalAlignment: Text.AlignRight
         text: Math.round(root.value * 100) + "%"
         color: Colors.text.muted
-        font.family: Style.text.font
         font.pixelSize: Style.text.smallSize
     }
 }

@@ -78,14 +78,10 @@ RingList {
             text: Icons.search
             color: Colors.text.muted
         },
-        Text {
+        ShellText {
             anchors.verticalCenter: parent.verticalCenter
             width: Math.min(implicitWidth, root.rowWidth - Style.text.iconSize - Style.widgets.spacing * 2 - Style.border.width)
             text: root.query
-            textFormat: Text.PlainText
-            color: Colors.text.base
-            font.family: Style.text.font
-            font.pixelSize: Style.text.size
             elide: Text.ElideLeft
         },
         // The keys come here while `typing`.
@@ -116,13 +112,11 @@ RingList {
                 }
             }
         },
-        Text {
+        ShellText {
             anchors.verticalCenter: parent.verticalCenter
             visible: root.query === ""
             text: "Search apps"
             color: Colors.text.muted
-            font.family: Style.text.font
-            font.pixelSize: Style.text.size
         }
     ]
 
@@ -135,12 +129,10 @@ RingList {
 
         list: root
 
-        Text {
+        ShellText {
             width: Math.min(implicitWidth, parent.width - Style.widgets.padding * 2)
             text: row.modelData !== null ? row.modelData.name : "= " + root.answer
-            textFormat: Text.PlainText
             color: row.tint(Colors.text.base)
-            font.family: Style.text.font
             font.pixelSize: Style.text.smallSize
             elide: Text.ElideRight
 

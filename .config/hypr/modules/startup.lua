@@ -4,10 +4,7 @@
 -- touches `hl`. Apps belong in XDG autostart instead (~/.config/autostart),
 -- which uwsm hands to systemd and the same page switches on and off. `slice`
 -- is the uwsm slice each one runs in (modules/session.lua).
-local state = os.getenv("XDG_STATE_HOME")
-if state == nil or state == "" then
-	state = (os.getenv("HOME") or "") .. "/.local/state"
-end
+local state = require("modules.state")
 
 -- The shell keeps a config of its own for hyprpaper, the wallpaper picked
 -- (.config/quickshell/services/WallpaperService.qml), and for hypridle, the
@@ -15,7 +12,7 @@ end
 -- here, and they start on it once it exists: a `source =` the other way round
 -- stops hyprpaper while the file is missing, and cannot follow XDG_STATE_HOME.
 local function kept(program, name)
-	local path = state .. "/quickshell/" .. name
+	local path = state.dir .. "/" .. name
 	local file = io.open(path, "r")
 	if file then
 		file:close()

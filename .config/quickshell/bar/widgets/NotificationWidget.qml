@@ -25,11 +25,9 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
         }
 
-        Text {
+        ShellText {
             visible: NotificationService.count > 0
             text: NotificationService.count
-            color: Colors.text.base
-            font.family: Style.text.font
             font.pixelSize: Style.text.smallSize
             anchors.verticalCenter: parent.verticalCenter
         }

@@ -89,13 +89,9 @@ Item {
             font.pixelSize: Style.widgets.iconSize
         }
 
-        Text {
+        ShellText {
             width: parent.width
             text: root.editing ? "Done" : root.title
-            textFormat: Text.PlainText
-            color: Colors.text.base
-            font.family: Style.text.font
-            font.pixelSize: Style.text.size
             font.weight: Font.DemiBold
             fontSizeMode: Text.HorizontalFit
             minimumPixelSize: Style.quickMenu.leastTextSize
@@ -103,14 +99,12 @@ Item {
             elide: Text.ElideRight
         }
 
-        Text {
+        ShellText {
             visible: !root.editing && root.detail !== ""
             width: parent.width
             height: Math.min(implicitHeight, small.height * 2)
             text: root.detail
-            textFormat: Text.PlainText
             color: root.danger ? Colors.power.danger : Colors.text.base
-            font.family: Style.text.font
             font.pixelSize: Style.text.smallSize
             fontSizeMode: Text.HorizontalFit
             minimumPixelSize: Style.quickMenu.leastTextSize

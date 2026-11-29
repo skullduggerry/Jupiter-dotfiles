@@ -79,15 +79,18 @@ copy() {
     chmod "${3:-0644}" "$2"
 }
 
-# The same path .config/hypr/modules/startup.lua checks. sudo resets the
-# environment, so this falls back to the owner's home rather than root's.
-picked=${XDG_STATE_HOME:-$owner_home/.local/state}/quickshell/hyprpaper.conf
+# Where the Settings app keeps what was picked. sudo resets the environment,
+# so this falls back to the owner's home rather than root's.
+state=${XDG_STATE_HOME:-$owner_home/.local/state}
+
+# The same path .config/hypr/modules/startup.lua checks.
+picked=$state/quickshell/hyprpaper.conf
 config=$repo/.config/hypr/hyprpaper.conf
 owned test -r "$picked" && config=$picked
 wallpaper=$(owned cat -- "$config" | sed -n 's/^[[:space:]]*path[[:space:]]*=[[:space:]]*//p' | tail -1)
 wallpaper=${wallpaper/#\~/$owner_home}
 
-look=${XDG_STATE_HOME:-$owner_home/.local/state}/quickshell/lockscreen.json
+look=$state/quickshell/lockscreen.json
 settings=$(owned cat -- "$look" 2>/dev/null) || settings='{}'
 setting() { python3 -c 'import json, sys; print(json.loads(sys.argv[1]).get(sys.argv[2], sys.argv[3]))' "$settings" "$@"; }
 background=$(setting loginBackground wallpaper)
@@ -122,7 +125,7 @@ copy etc/greetd/vconsole.lua "$dest/vconsole.lua"
 
 # The same file .config/hypr/modules/monitors.lua loads after its own rules,
 # applied the same way: last, so it wins.
-kept=${XDG_STATE_HOME:-$owner_home/.local/state}/quickshell/monitors.lua
+kept=$state/quickshell/monitors.lua
 if lua=$(owned cat -- "$kept" 2>/dev/null); then
     {
         printf '\n-- Kept by the Settings app, baked in by install-greeter.sh.\n'
@@ -134,7 +137,7 @@ if lua=$(owned cat -- "$kept" 2>/dev/null); then
 fi
 
 # The same file .config/hypr/modules/keybinds.lua applies to the session.
-kept=${XDG_STATE_HOME:-$owner_home/.local/state}/quickshell/keyboard.lua
+kept=$state/quickshell/keyboard.lua
 if lua=$(owned cat -- "$kept" 2>/dev/null); then
     {
         printf '\n-- Kept by the Settings app, baked in by install-greeter.sh.\n'
@@ -160,7 +163,6 @@ copy .config/quickshell/style/qmldir "$dest/quickshell/style/qmldir"
 
 # The desktop's theme, as style/Theme.qml reads it at home; one that is not
 # there yet leaves the greeter on the shell's own colours.
-state=${XDG_STATE_HOME:-$owner_home/.local/state}
 cache=${XDG_CACHE_HOME:-$owner_home/.cache}
 for pair in "palette.json:$cache/wallust/quickshell.json" \
     "appearance.json:$state/quickshell/appearance.json" \

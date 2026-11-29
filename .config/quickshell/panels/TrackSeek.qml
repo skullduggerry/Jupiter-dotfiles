@@ -57,21 +57,19 @@ Column {
         width: parent.width
         height: elapsed.implicitHeight
 
-        Text {
+        ShellText {
             id: elapsed
 
             anchors.left: parent.left
             text: root.clock(root.shownPosition)
             color: Colors.text.muted
-            font.family: Style.text.font
             font.pixelSize: Style.text.smallSize
         }
 
-        Text {
+        ShellText {
             anchors.right: parent.right
             text: root.clock(root.player?.length ?? 0)
             color: Colors.text.muted
-            font.family: Style.text.font
             font.pixelSize: Style.text.smallSize
         }
     }

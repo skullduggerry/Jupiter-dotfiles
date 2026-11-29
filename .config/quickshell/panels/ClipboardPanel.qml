@@ -61,12 +61,10 @@ PanelFrame {
         }
     }
 
-    Text {
+    ShellText {
         anchors.centerIn: entryList
         visible: entryList.count === 0
         text: history.emptyText
         color: Colors.text.muted
-        font.family: Style.text.font
-        font.pixelSize: Style.text.size
     }
 }

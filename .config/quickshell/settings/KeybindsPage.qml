@@ -65,13 +65,11 @@ Item {
             }
         }
 
-        Text {
+        ShellText {
             anchors.centerIn: parent
             visible: list.count === 0
             text: Keybinds.rows.length === 0 ? "Reading Hyprland's binds…" : "No keybind matches"
             color: Colors.text.muted
-            font.family: Style.text.font
-            font.pixelSize: Style.text.size
         }
     }
 

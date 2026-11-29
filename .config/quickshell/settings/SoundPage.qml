@@ -49,47 +49,32 @@ ScrollPage {
     Section {
         title: "APPLICATIONS"
 
-        Card {
+        FormCard {
             width: root.columnWidth
-            height: appRows.implicitHeight + Style.bar.padding * 2
 
-            Column {
-                id: appRows
+            Repeater {
+                model: Volume.apps
 
-                spacing: Style.bar.spacing
+                delegate: AppVolumeRow {
+                    id: app
 
-                anchors {
-                    top: parent.top
-                    left: parent.left
-                    right: parent.right
-                    margins: Style.bar.padding
+                    required property PwNode modelData
+
+                    width: parent ? parent.width : implicitWidth
+                    node: app.modelData
                 }
+            }
 
-                Repeater {
-                    model: Volume.apps
-
-                    delegate: AppVolumeRow {
-                        id: app
-
-                        required property PwNode modelData
-
-                        width: appRows.width
-                        node: app.modelData
-                    }
-                }
-
-                Text {
-                    visible: Volume.apps.length === 0
-                    text: "No app is playing sound"
-                    color: Colors.text.muted
-                    font.family: Style.text.font
-                    font.pixelSize: Style.text.smallSize
-                }
+            ShellText {
+                visible: Volume.apps.length === 0
+                text: "No app is playing sound"
+                color: Colors.text.muted
+                font.pixelSize: Style.text.smallSize
             }
         }
     }
 
-    component DeviceCard: Card {
+    component DeviceCard: FormCard {
         id: card
 
         property var devices: []
@@ -101,57 +86,43 @@ ScrollPage {
         signal picked(PwNode node)
 
         width: root.columnWidth
-        height: deviceRows.implicitHeight + Style.bar.padding * 2
+        spacing: Style.widgets.spacing
 
-        Column {
-            id: deviceRows
+        Repeater {
+            model: card.devices
 
-            spacing: Style.widgets.spacing
+            delegate: AudioDeviceRow {
+                id: device
 
-            anchors {
-                top: parent.top
-                left: parent.left
-                right: parent.right
-                margins: Style.bar.padding
+                required property PwNode modelData
+
+                width: parent ? parent.width : implicitWidth
+                node: device.modelData
+                inUse: card.chosen !== null && card.chosen.id === device.modelData.id
+                onPicked: card.picked(device.modelData)
             }
+        }
 
-            Repeater {
-                model: card.devices
+        ShellText {
+            visible: card.devices.length === 0
+            text: card.emptyText
+            color: Colors.text.muted
+            font.pixelSize: Style.text.smallSize
+        }
 
-                delegate: AudioDeviceRow {
-                    id: device
+        Rectangle {
+            visible: card.chosen !== null
+            width: parent.width
+            height: Style.border.width
+            color: Colors.base.border
+        }
 
-                    required property PwNode modelData
-
-                    width: deviceRows.width
-                    node: device.modelData
-                    inUse: card.chosen !== null && card.chosen.id === device.modelData.id
-                    onPicked: card.picked(device.modelData)
-                }
-            }
-
-            Text {
-                visible: card.devices.length === 0
-                text: card.emptyText
-                color: Colors.text.muted
-                font.family: Style.text.font
-                font.pixelSize: Style.text.smallSize
-            }
-
-            Rectangle {
-                visible: card.chosen !== null
-                width: parent.width
-                height: Style.border.width
-                color: Colors.base.border
-            }
-
-            VolumeRow {
-                visible: card.chosen !== null
-                width: parent.width
-                node: card.chosen
-                volumeIcon: card.volumeIcon
-                mutedIcon: card.mutedIcon
-            }
+        VolumeRow {
+            visible: card.chosen !== null
+            width: parent.width
+            node: card.chosen
+            volumeIcon: card.volumeIcon
+            mutedIcon: card.mutedIcon
         }
     }
 }

@@ -50,12 +50,11 @@ Column {
             anchors.centerIn: parent
             spacing: Style.widgets.spacing
 
-            Text {
+            ShellText {
                 anchors.horizontalCenter: parent.horizontalCenter
                 visible: LockLook.clock
                 text: Qt.formatDateTime(new Date(), "HH:mm")
                 color: Colors.lock.text
-                font.family: Style.text.font
                 font.pixelSize: Style.text.largeSize
             }
 
@@ -71,10 +70,9 @@ Column {
         }
     }
 
-    Text {
+    ShellText {
         text: root.title
         color: Colors.text.muted
-        font.family: Style.text.font
         font.pixelSize: Style.text.smallSize
     }
 }

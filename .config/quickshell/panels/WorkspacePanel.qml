@@ -93,26 +93,21 @@ PanelFrame {
                                 font.pixelSize: Style.text.size
                             }
 
-                            Text {
+                            ShellText {
                                 width: Math.min(implicitWidth, tile.width - tileName.gutter * 2 - (parkedMark.visible ? parkedMark.width + tileName.spacing : 0))
                                 anchors.verticalCenter: parent.verticalCenter
                                 text: root.label(tile.modelData)
-                                textFormat: Text.PlainText
                                 color: tileName.colour
-                                font.family: Style.text.font
-                                font.pixelSize: Style.text.size
                                 elide: Text.ElideRight
                             }
                         }
 
-                        Text {
+                        ShellText {
                             id: tileCount
 
                             visible: tile.windowCount > 0
                             text: tile.windowCount
-                            textFormat: Text.PlainText
                             color: Colors.text.muted
-                            font.family: Style.text.font
                             font.pixelSize: Style.text.smallSize
 
                             anchors {
@@ -136,14 +131,11 @@ PanelFrame {
                 }
             }
 
-            Text {
+            ShellText {
                 anchors.centerIn: parent
                 visible: root.workspaces.length === 0
                 text: "No workspaces on this monitor"
-                textFormat: Text.PlainText
                 color: Colors.text.muted
-                font.family: Style.text.font
-                font.pixelSize: Style.text.size
             }
         }
 
@@ -157,14 +149,10 @@ PanelFrame {
             width: parent.width
             height: Style.popup.itemHeight
 
-            Text {
+            ShellText {
                 id: wallpaperTitle
 
                 text: "Wallpaper"
-                textFormat: Text.PlainText
-                color: Colors.text.base
-                font.family: Style.text.font
-                font.pixelSize: Style.text.size
 
                 anchors {
                     left: parent.left
@@ -172,12 +160,10 @@ PanelFrame {
                 }
             }
 
-            Text {
+            ShellText {
                 visible: WallpaperService.rotating
                 text: "every " + WallpaperService.rotateLabel(WallpaperService.rotateMinutes)
-                textFormat: Text.PlainText
                 color: Colors.text.muted
-                font.family: Style.text.font
                 font.pixelSize: Style.text.smallSize
 
                 anchors {
@@ -216,11 +202,9 @@ PanelFrame {
             width: parent.width
             height: Style.popup.itemHeight
 
-            Text {
+            ShellText {
                 text: "Theme"
-                textFormat: Text.PlainText
                 color: Colors.text.muted
-                font.family: Style.text.font
                 font.pixelSize: Style.text.smallSize
 
                 anchors {
@@ -257,12 +241,9 @@ PanelFrame {
                     }
                 }
 
-                Text {
+                ShellText {
                     anchors.verticalCenter: parent.verticalCenter
                     text: Theme.theme
-                    textFormat: Text.PlainText
-                    color: Colors.text.base
-                    font.family: Style.text.font
                     font.pixelSize: Style.text.smallSize
                 }
             }
@@ -285,14 +266,10 @@ PanelFrame {
                 width: parent.width
                 height: Style.popup.itemHeight
 
-                Text {
+                ShellText {
                     id: keyboardTitle
 
                     text: "Keyboard"
-                    textFormat: Text.PlainText
-                    color: Colors.text.base
-                    font.family: Style.text.font
-                    font.pixelSize: Style.text.size
 
                     anchors {
                         left: parent.left
@@ -300,11 +277,9 @@ PanelFrame {
                     }
                 }
 
-                Text {
+                ShellText {
                     text: KeyboardLayout.name
-                    textFormat: Text.PlainText
                     color: Colors.text.muted
-                    font.family: Style.text.font
                     font.pixelSize: Style.text.smallSize
                     elide: Text.ElideRight
 
@@ -383,12 +358,10 @@ PanelFrame {
             }
         }
 
-        Text {
+        ShellText {
             anchors.verticalCenter: parent.verticalCenter
             text: root.monitorName
-            textFormat: Text.PlainText
             color: Colors.text.muted
-            font.family: Style.text.font
             font.pixelSize: Style.text.smallSize
         }
     }

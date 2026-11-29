@@ -135,14 +135,13 @@ Item {
             Repeater {
                 model: root.columns
 
-                delegate: Text {
+                delegate: ShellText {
                     required property int index
 
                     width: grid.cellWidth
                     height: weekdays.height
                     text: Qt.formatDate(root.dayAt(index), "ddd")
                     color: Colors.text.muted
-                    font.family: Style.text.font
                     font.pixelSize: Style.text.smallSize
                     horizontalAlignment: Text.AlignHCenter
                     verticalAlignment: Text.AlignVCenter
@@ -197,12 +196,10 @@ Item {
                         border.width: cell.isToday && !cell.selected ? Style.border.width : 0
                         border.color: Colors.calendar.today
 
-                        Text {
+                        ShellText {
                             anchors.centerIn: parent
                             text: cell.day.getDate()
                             color: cell.selected ? Colors.text.inverted : cell.isToday ? Colors.calendar.today : cell.inMonth ? Colors.text.base : Colors.text.muted
-                            font.family: Style.text.font
-                            font.pixelSize: Style.text.size
                         }
                     }
 
@@ -264,11 +261,8 @@ Item {
                 topMargin: Style.bar.spacing
             }
 
-            Text {
+            ShellText {
                 text: root.showingUpcoming ? Qt.formatDate(root.selectedDay, "d MMM") + " · upcoming" : Qt.formatDate(root.selectedDay, "dddd d MMMM")
-                color: Colors.text.base
-                font.family: Style.text.font
-                font.pixelSize: Style.text.size
                 elide: Text.ElideRight
                 width: parent.width - agendaState.width - Style.widgets.spacing
 
@@ -278,12 +272,11 @@ Item {
                 }
             }
 
-            Text {
+            ShellText {
                 id: agendaState
 
                 text: CalendarService.loading ? "Syncing…" : CalendarService.status === "ok" ? Qt.formatDateTime(CalendarService.lastUpdated, "HH:mm") : ""
                 color: Colors.text.muted
-                font.family: Style.text.font
                 font.pixelSize: Style.text.smallSize
 
                 anchors {
@@ -304,16 +297,14 @@ Item {
                 right: parent.right
             }
 
-            Text {
+            ShellText {
                 id: statusLabel
 
                 anchors.bottom: parent.bottom
                 width: parent.width
                 visible: CalendarService.message !== ""
                 text: CalendarService.message
-                textFormat: Text.PlainText
                 color: CalendarService.status === "error" ? Colors.status.error : Colors.text.muted
-                font.family: Style.text.font
                 font.pixelSize: Style.text.smallSize
                 wrapMode: Text.Wrap
                 maximumLineCount: 3
@@ -368,23 +359,18 @@ Item {
                     anchors.verticalCenter: parent.verticalCenter
                 }
 
-                Text {
+                ShellText {
                     id: eventTime
 
                     text: root.showingUpcoming ? Qt.formatDateTime(agendaRow.modelData.start, agendaRow.modelData.allDay ? "ddd d" : "ddd d HH:mm") : agendaRow.modelData.allDay ? "all day" : Qt.formatDateTime(agendaRow.modelData.start, "HH:mm")
                     color: Colors.text.muted
-                    font.family: Style.text.font
                     font.pixelSize: Style.text.smallSize
                     width: root.showingUpcoming ? Style.calendar.upcomingTimeWidth : Style.calendar.agendaTimeWidth
                     anchors.verticalCenter: parent.verticalCenter
                 }
 
-                Text {
+                ShellText {
                     text: agendaRow.modelData.summary
-                    textFormat: Text.PlainText
-                    color: Colors.text.base
-                    font.family: Style.text.font
-                    font.pixelSize: Style.text.size
                     elide: Text.ElideRight
                     width: agendaRow.width - eventTime.width - marker.width - agendaRow.spacing * 2
                     anchors.verticalCenter: parent.verticalCenter
@@ -405,13 +391,11 @@ Item {
             }
         }
 
-        Text {
+        ShellText {
             anchors.centerIn: agenda
             visible: agenda.count === 0 && !setup.visible
             text: CalendarService.status === "error" ? "Calendar unavailable" : CalendarService.loading && CalendarService.events.length === 0 ? "Loading…" : "Nothing scheduled"
             color: Colors.text.muted
-            font.family: Style.text.font
-            font.pixelSize: Style.text.size
         }
     }
 }

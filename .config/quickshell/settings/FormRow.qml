@@ -12,14 +12,11 @@ Item {
     width: parent ? parent.width : implicitWidth
     implicitHeight: Math.max(Style.popup.itemHeight, field.childrenRect.height)
 
-    Text {
+    ShellText {
         width: Style.settings.rowLabelWidth - Style.bar.spacing
         height: Style.popup.itemHeight
         verticalAlignment: Text.AlignVCenter
         text: root.label
-        color: Colors.text.base
-        font.family: Style.text.font
-        font.pixelSize: Style.text.size
         elide: Text.ElideRight
     }
 

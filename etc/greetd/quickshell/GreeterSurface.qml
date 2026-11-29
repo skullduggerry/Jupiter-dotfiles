@@ -71,22 +71,19 @@ PanelWindow {
         anchors.centerIn: parent
         spacing: Style.lock.spacing
 
-        Text {
+        ShellText {
             anchors.horizontalCenter: parent.horizontalCenter
             visible: LockLook.clock
             text: Qt.formatDateTime(clock.date, "HH:mm")
             color: Colors.lock.text
-            font.family: Style.text.font
             font.pixelSize: Style.text.displaySize
         }
 
-        Text {
+        ShellText {
             anchors.horizontalCenter: parent.horizontalCenter
             visible: LockLook.clock
             text: Qt.formatDateTime(clock.date, "ddd d MMM")
             color: Colors.lock.muted
-            font.family: Style.text.font
-            font.pixelSize: Style.text.size
         }
 
         Flow {
@@ -180,14 +177,11 @@ PanelWindow {
                     value: GreeterService.password
                 }
 
-                Text {
+                ShellText {
                     anchors.fill: parent
                     visible: passwordInput.text === ""
                     text: GreeterService.busy ? "Checking…" : GreeterService.promptText
-                    textFormat: Text.PlainText
                     color: Colors.lock.muted
-                    font.family: Style.text.font
-                    font.pixelSize: Style.text.size
                     verticalAlignment: Text.AlignVCenter
                 }
             }
@@ -219,13 +213,11 @@ PanelWindow {
             }
         }
 
-        Text {
+        ShellText {
             anchors.horizontalCenter: parent.horizontalCenter
             width: Style.lock.fieldWidth
             text: GreeterService.errorText
-            textFormat: Text.PlainText
             color: Colors.status.error
-            font.family: Style.text.font
             font.pixelSize: Style.text.smallSize
             horizontalAlignment: Text.AlignHCenter
             wrapMode: Text.Wrap

@@ -8,25 +8,14 @@ PanelFrame {
 
     // On screen: the pagers build every page up front.
     required property bool active
-    property bool counted: false
+
     implicitHeight: root.chromeHeight + rows.implicitHeight
-
-    // Counted while shown, so the level is read meanwhile. Kept idempotent,
-    // as a pager's Loader destroys this while `active` is still true.
-    function syncViewer() {
-        if (root.active === root.counted)
-            return;
-
-        Brightness.viewers += root.active ? 1 : -1;
-        root.counted = root.active;
-    }
-
     title: "Brightness"
-    onActiveChanged: root.syncViewer()
-    Component.onCompleted: root.syncViewer()
-    Component.onDestruction: {
-        if (root.counted)
-            Brightness.viewers -= 1;
+
+    // Counted while shown, so the level is read meanwhile.
+    ViewerCount {
+        shown: root.active
+        onCount: by => Brightness.viewers += by
     }
 
     Binding {
@@ -48,12 +37,10 @@ PanelFrame {
             onMoved: position => Brightness.setPercent(Math.round(position * 100))
         }
 
-        Text {
+        ShellText {
             visible: !Brightness.available
             text: "No backlight found"
             color: Colors.text.muted
-            font.family: Style.text.font
-            font.pixelSize: Style.text.size
         }
     }
 }

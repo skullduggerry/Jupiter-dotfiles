@@ -18,12 +18,10 @@ Rectangle {
     radius: Style.popup.rowRadius
     color: root.highlighted ? Colors.base.hover : "transparent"
 
-    Text {
+    ShellText {
         anchors.centerIn: parent
         text: root.label
         color: root.labelColor
-        font.family: Style.text.font
-        font.pixelSize: Style.text.size
     }
 
     MouseArea {

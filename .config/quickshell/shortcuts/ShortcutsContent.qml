@@ -159,12 +159,10 @@ Rectangle {
             margins: Style.bar.padding
         }
 
-        Text {
+        ShellText {
             id: title
 
             text: "Keyboard shortcuts"
-            color: Colors.text.base
-            font.family: Style.text.font
             font.pixelSize: Style.text.largeSize
             font.weight: Font.Bold
 
@@ -268,11 +266,10 @@ Rectangle {
 
                             width: column.width
 
-                            Text {
+                            ShellText {
                                 bottomPadding: Style.widgets.spacing
                                 text: section.modelData.title
                                 color: Colors.text.muted
-                                font.family: Style.text.font
                                 font.pixelSize: Style.text.smallSize
                                 font.weight: Font.Medium
                             }
@@ -308,13 +305,11 @@ Rectangle {
             }
         }
 
-        Text {
+        ShellText {
             anchors.centerIn: parent
             visible: Keybinds.rows.length === 0
             text: "Reading Hyprland's binds…"
             color: Colors.text.muted
-            font.family: Style.text.font
-            font.pixelSize: Style.text.size
         }
     }
 

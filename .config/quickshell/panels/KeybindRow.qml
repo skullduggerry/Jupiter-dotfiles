@@ -16,11 +16,9 @@ Rectangle {
     radius: Style.popup.rowRadius
     color: "transparent"
 
-    Text {
+    ShellText {
         text: root.modelData.description !== "" ? root.modelData.description : "No description"
         color: root.modelData.description !== "" ? Colors.text.base : Colors.text.muted
-        font.family: Style.text.font
-        font.pixelSize: Style.text.size
         elide: Text.ElideRight
 
         anchors {

@@ -6,7 +6,6 @@ setopt HIST_IGNORE_DUPS
 setopt HIST_IGNORE_SPACE
 setopt SHARE_HISTORY
 bindkey -v
-zstyle :compinstall filename "$HOME/.zshrc"
 autoload -Uz compinit && compinit
 # The plugins, in this order, from the first folder of the system's data that
 # has each: Arch keeps them in /usr/share/zsh/plugins/<name>, NixOS in its

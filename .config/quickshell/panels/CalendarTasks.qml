@@ -42,18 +42,15 @@ Item {
             topMargin: Style.bar.spacing
         }
 
-        Text {
+        ShellText {
             id: title
 
             anchors.left: parent.left
             anchors.verticalCenter: parent.verticalCenter
             text: "Tasks"
-            color: Colors.text.base
-            font.family: Style.text.font
-            font.pixelSize: Style.text.size
         }
 
-        Text {
+        ShellText {
             id: count
 
             readonly property bool failed: CalendarService.completeProblem !== ""
@@ -64,10 +61,8 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
             horizontalAlignment: Text.AlignRight
             text: count.failed ? "Not marked done: " + CalendarService.completeProblem : CalendarService.tasks.length + " open"
-            textFormat: Text.PlainText
             elide: Text.ElideRight
             color: count.failed ? Colors.status.error : Colors.text.muted
-            font.family: Style.text.font
             font.pixelSize: Style.text.smallSize
         }
     }
@@ -126,12 +121,8 @@ Item {
                 }
             }
 
-            Text {
+            ShellText {
                 text: taskRow.modelData.summary
-                textFormat: Text.PlainText
-                color: Colors.text.base
-                font.family: Style.text.font
-                font.pixelSize: Style.text.size
                 font.strikeout: done.containsMouse
                 elide: Text.ElideRight
 
@@ -144,12 +135,11 @@ Item {
                 }
             }
 
-            Text {
+            ShellText {
                 id: due
 
                 text: taskRow.dated ? Qt.formatDateTime(taskRow.modelData.due, taskRow.modelData.allDay ? "d MMM" : "d MMM HH:mm") : ""
                 color: taskRow.late ? Colors.status.error : Colors.text.muted
-                font.family: Style.text.font
                 font.pixelSize: Style.text.smallSize
 
                 anchors {

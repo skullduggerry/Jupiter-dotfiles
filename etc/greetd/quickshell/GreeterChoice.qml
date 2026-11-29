@@ -16,14 +16,12 @@ Rectangle {
     border.width: Style.border.width
     border.color: root.selected ? Colors.lock.busy : Colors.lock.fieldBorder
 
-    Text {
+    ShellText {
         id: choiceLabel
 
         anchors.centerIn: parent
         text: root.label
-        textFormat: Text.PlainText
         color: root.selected ? Colors.lock.text : Colors.lock.muted
-        font.family: Style.text.font
         font.pixelSize: Style.text.smallSize
     }
 

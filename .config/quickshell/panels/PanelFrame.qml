@@ -26,11 +26,8 @@ Item {
             margins: Style.bar.padding
         }
 
-        Text {
+        ShellText {
             text: root.title
-            color: Colors.text.base
-            font.family: Style.text.font
-            font.pixelSize: Style.text.size
 
             anchors {
                 left: parent.left

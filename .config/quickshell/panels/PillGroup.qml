@@ -29,13 +29,12 @@ Flow {
 
     spacing: root.compact ? Style.widgets.spacing : Style.bar.spacing
 
-    Text {
+    ShellText {
         visible: root.label !== ""
         height: Style.popup.itemHeight
         verticalAlignment: Text.AlignVCenter
         text: root.label
         color: Colors.text.muted
-        font.family: Style.text.font
         font.pixelSize: Style.text.smallSize
         font.weight: Font.Medium
     }

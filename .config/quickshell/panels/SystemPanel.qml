@@ -44,11 +44,8 @@ PanelFrame {
             width: parent.width
             height: Style.popup.itemHeight
 
-            Text {
+            ShellText {
                 text: "CPU"
-                color: Colors.text.base
-                font.family: Style.text.font
-                font.pixelSize: Style.text.size
 
                 anchors {
                     left: parent.left
@@ -56,11 +53,9 @@ PanelFrame {
                 }
             }
 
-            Text {
+            ShellText {
                 text: Math.round(SystemUsage.cpu * 100) + "%"
                 color: SystemUsage.cpu > Style.usage.warnAbove ? Colors.usage.warn : Colors.text.base
-                font.family: Style.text.font
-                font.pixelSize: Style.text.size
 
                 anchors {
                     right: parent.right
@@ -155,11 +150,8 @@ PanelFrame {
             width: parent.width
             height: Style.popup.itemHeight
 
-            Text {
+            ShellText {
                 text: "Memory"
-                color: Colors.text.base
-                font.family: Style.text.font
-                font.pixelSize: Style.text.size
 
                 anchors {
                     left: parent.left
@@ -167,11 +159,9 @@ PanelFrame {
                 }
             }
 
-            Text {
+            ShellText {
                 text: Math.round(SystemUsage.memory * 100) + "%"
                 color: SystemUsage.memory > Style.usage.warnAbove ? Colors.usage.warn : Colors.text.base
-                font.family: Style.text.font
-                font.pixelSize: Style.text.size
 
                 anchors {
                     right: parent.right
@@ -204,11 +194,10 @@ PanelFrame {
         }
     }
 
-    trailing: Text {
+    trailing: ShellText {
         visible: SystemUsage.uptime > 0
         text: "up " + root.duration(SystemUsage.uptime)
         color: Colors.text.muted
-        font.family: Style.text.font
         font.pixelSize: Style.text.smallSize
     }
 }

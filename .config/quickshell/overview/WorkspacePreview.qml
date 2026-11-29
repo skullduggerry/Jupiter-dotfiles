@@ -150,13 +150,12 @@ Item {
             margins: Style.wallpaper.badgeInset
         }
 
-        Text {
+        ShellText {
             id: label
 
             anchors.centerIn: parent
             text: WorkspaceBlocks.number(root.workspace)
             color: Colors.overlay.text
-            font.family: Style.text.font
             font.pixelSize: Style.text.smallSize
             font.weight: root.workspace.active ? Font.Medium : Font.Normal
         }

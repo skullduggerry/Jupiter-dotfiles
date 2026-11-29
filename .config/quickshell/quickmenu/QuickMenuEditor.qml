@@ -224,15 +224,12 @@ RingPanel {
                         color: shownRow.blocked ? Colors.icon.disabled : Colors.icon.active
                     }
 
-                    Text {
+                    ShellText {
                         anchors.left: box.right
                         anchors.leftMargin: Style.bar.spacing
                         anchors.verticalCenter: parent.verticalCenter
                         text: shownRow.modelData === "devices" ? "Paired devices" : root.items.describe("item:" + shownRow.modelData).name
-                        textFormat: Text.PlainText
                         color: shownRow.blocked ? Colors.icon.disabled : shownRow.ticked ? Colors.text.base : Colors.text.muted
-                        font.family: Style.text.font
-                        font.pixelSize: Style.text.size
                     }
 
                     MouseArea {
@@ -263,14 +260,13 @@ RingPanel {
         compact: true
     }
 
-    component Heading: Text {
+    component Heading: ShellText {
         id: heading
 
         width: root.rowWidth
         topPadding: Style.widgets.spacing
         bottomPadding: Style.widgets.spacing
         color: Colors.text.muted
-        font.family: Style.text.font
         font.pixelSize: Style.text.smallSize
         font.weight: Font.Medium
     }
@@ -310,15 +306,13 @@ RingPanel {
             text: choice.item.icon
         }
 
-        Text {
+        ShellText {
             anchors.left: glyph.right
             anchors.right: parent.right
             anchors.leftMargin: Style.bar.spacing
             anchors.verticalCenter: parent.verticalCenter
             text: choice.item.name
-            textFormat: Text.PlainText
             color: choice.chosen ? Colors.text.base : Colors.text.muted
-            font.family: Style.text.font
             font.pixelSize: Style.text.smallSize
             elide: Text.ElideRight
         }

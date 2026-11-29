@@ -144,11 +144,10 @@ Item {
             }
         }
 
-        Text {
+        ShellText {
             visible: root.connections.length === 0
             text: "Not connected"
             color: Colors.text.muted
-            font.family: Style.text.font
             font.pixelSize: Style.text.smallSize
         }
     }

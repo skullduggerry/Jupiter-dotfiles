@@ -95,11 +95,9 @@ PanelFrame {
         }
     }
 
-    trailing: Text {
+    trailing: ShellText {
         visible: root.battery
         text: Math.round(root.device.percentage * 100) + "%"
         color: root.charging ? Colors.battery.charging : Colors.text.base
-        font.family: Style.text.font
-        font.pixelSize: Style.text.size
     }
 }

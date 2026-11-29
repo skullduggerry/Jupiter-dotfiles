@@ -93,7 +93,7 @@ Item {
         }
     }
 
-    Text {
+    ShellText {
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.verticalCenter: grid.verticalCenter
         visible: grid.count === 0
@@ -104,8 +104,6 @@ Item {
             return root.themes.length === 0 ? "Could not list wallust's themes" : "No theme matches";
         }
         color: Colors.text.muted
-        font.family: Style.text.font
-        font.pixelSize: Style.text.size
     }
 
     Item {
@@ -141,12 +139,10 @@ Item {
             anchors.right: parent.right
             anchors.verticalCenter: parent.verticalCenter
 
-            Text {
+            ShellText {
                 anchors.verticalCenter: parent.verticalCenter
                 text: Theme.error !== "" ? Theme.error : Theme.applying ? "Applying…" : ""
-                textFormat: Text.PlainText
                 color: Theme.error !== "" ? Colors.status.error : Colors.text.muted
-                font.family: Style.text.font
                 font.pixelSize: Style.text.smallSize
             }
 

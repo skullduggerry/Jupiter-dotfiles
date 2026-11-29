@@ -48,14 +48,13 @@ Rectangle {
         text: "H"
     }
 
-    Text {
+    ShellText {
         id: keyLabel
 
         x: (root.width - ink.tightBoundingRect.width / root.measure) / 2 - ink.tightBoundingRect.x / root.measure
         y: (root.height - capital.tightBoundingRect.height / root.measure) / 2 - capital.tightBoundingRect.y / root.measure - keyLabel.baselineOffset
         text: root.key
         color: root.selected ? Colors.text.base : Colors.text.muted
-        font.family: Style.text.font
         font.pixelSize: Style.text.smallSize
     }
 }

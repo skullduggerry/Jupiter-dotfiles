@@ -7,12 +7,9 @@
 -- tablet to the focused screen and SUPER + SHIFT + T to the focused window;
 -- the same keys again let go. The pad's keys are the shell's, which presses a
 -- shortcut set on one through press().
-local M = {}
+local state = require("modules.state")
 
-local state = os.getenv("XDG_STATE_HOME")
-if state == nil or state == "" then
-	state = (os.getenv("HOME") or "") .. "/.local/state"
-end
+local M = {}
 
 -- Before the page kept anything: every screen, libinput's pressure. area is
 -- "all", "focused" (whichever screen has focus) or an output's name. width
@@ -247,15 +244,7 @@ end
 
 -- What the Settings app kept, live, or from tablet.lua.
 function M.use(settings)
-	kept = {}
-	for key, value in pairs(defaults) do
-		kept[key] = value
-	end
-	if type(settings) == "table" then
-		for key, value in pairs(settings) do
-			kept[key] = value
-		end
-	end
+	kept = state.over(defaults, settings)
 	M.apply()
 end
 
@@ -303,7 +292,6 @@ end)
 hl.on("monitor.focused", M.apply)
 hl.on("monitor.layout_changed", M.apply)
 
-local ok, file = pcall(dofile, state .. "/quickshell/tablet.lua")
-M.use(ok and file or nil)
+M.use(state.kept("tablet.lua"))
 
 return M

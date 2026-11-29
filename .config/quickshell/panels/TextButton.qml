@@ -3,7 +3,7 @@ import QtQuick
 
 // A word or a glyph to click: muted until the pointer is on it, and easier to
 // hit than it is big.
-Text {
+ShellText {
     id: root
 
     readonly property bool hovered: area.containsMouse
@@ -11,7 +11,6 @@ Text {
     signal clicked
 
     color: root.hovered ? Colors.text.base : Colors.text.muted
-    font.family: Style.text.font
     font.pixelSize: Style.text.smallSize
 
     MouseArea {

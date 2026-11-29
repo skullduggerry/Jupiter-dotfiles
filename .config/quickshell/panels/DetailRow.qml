@@ -10,10 +10,9 @@ Item {
     width: parent ? parent.width : implicitWidth
     height: visible ? Style.popup.itemHeight : 0
 
-    Text {
+    ShellText {
         text: root.label
         color: Colors.text.muted
-        font.family: Style.text.font
         font.pixelSize: Style.text.smallSize
 
         anchors {
@@ -22,13 +21,10 @@ Item {
         }
     }
 
-    Text {
+    ShellText {
         id: value
 
         text: root.value
-        textFormat: Text.PlainText
-        color: Colors.text.base
-        font.family: Style.text.font
         font.pixelSize: Style.text.smallSize
         elide: Text.ElideRight
         width: Math.min(implicitWidth, root.width / 2)

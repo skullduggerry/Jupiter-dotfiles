@@ -44,12 +44,8 @@ Item {
         border.width: Style.border.width
         border.color: root.expanded ? Colors.icon.active : Colors.base.border
 
-        Text {
+        ShellText {
             text: root.currentChoice !== null ? root.currentChoice.label : ""
-            textFormat: Text.PlainText
-            color: Colors.text.base
-            font.family: Style.text.font
-            font.pixelSize: Style.text.size
             elide: Text.ElideRight
 
             anchors {
@@ -183,12 +179,9 @@ Item {
                     radius: Style.popup.rowRadius
                     color: choiceRow.modelData.value === root.current ? Colors.pill.selected : choiceArea.containsMouse ? Colors.base.hover : "transparent"
 
-                    Text {
+                    ShellText {
                         text: choiceRow.modelData.label
-                        textFormat: Text.PlainText
-                        color: Colors.text.base
                         font.family: choiceRow.modelData.font || Style.text.font
-                        font.pixelSize: Style.text.size
                         elide: Text.ElideRight
 
                         anchors {
@@ -200,13 +193,11 @@ Item {
                         }
                     }
 
-                    Text {
+                    ShellText {
                         id: detail
 
                         text: choiceRow.modelData.detail || ""
-                        textFormat: Text.PlainText
                         color: Colors.text.muted
-                        font.family: Style.text.font
                         font.pixelSize: Style.text.smallSize
 
                         anchors {

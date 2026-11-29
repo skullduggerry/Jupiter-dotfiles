@@ -58,22 +58,19 @@ WlSessionLockSurface {
         anchors.centerIn: parent
         spacing: Style.lock.spacing
 
-        Text {
+        ShellText {
             anchors.horizontalCenter: parent.horizontalCenter
             visible: LockLook.clock
             text: Time.time
             color: Colors.lock.text
-            font.family: Style.text.font
             font.pixelSize: Style.text.displaySize
         }
 
-        Text {
+        ShellText {
             anchors.horizontalCenter: parent.horizontalCenter
             visible: LockLook.clock
             text: Time.date
             color: Colors.lock.muted
-            font.family: Style.text.font
-            font.pixelSize: Style.text.size
         }
 
         Rectangle {
@@ -160,14 +157,11 @@ WlSessionLockSurface {
                     value: LockService.password
                 }
 
-                Text {
+                ShellText {
                     anchors.fill: parent
                     visible: passwordInput.text === ""
                     text: LockService.authenticating ? "Checking…" : LockService.prompt !== "" ? LockService.prompt : LockService.fingerprint ? "Password or fingerprint" : "Password"
-                    textFormat: Text.PlainText
                     color: Colors.lock.muted
-                    font.family: Style.text.font
-                    font.pixelSize: Style.text.size
                     verticalAlignment: Text.AlignVCenter
                 }
             }
@@ -179,24 +173,20 @@ WlSessionLockSurface {
             }
         }
 
-        Text {
+        ShellText {
             anchors.horizontalCenter: parent.horizontalCenter
             width: Style.lock.fieldWidth
             text: LockService.errorText
-            textFormat: Text.PlainText
             color: Colors.status.error
-            font.family: Style.text.font
             font.pixelSize: Style.text.smallSize
             horizontalAlignment: Text.AlignHCenter
             wrapMode: Text.Wrap
         }
     }
 
-    Text {
+    ShellText {
         text: Quickshell.env("USER")
-        textFormat: Text.PlainText
         color: Colors.lock.muted
-        font.family: Style.text.font
         font.pixelSize: Style.text.smallSize
 
         anchors {

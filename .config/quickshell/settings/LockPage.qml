@@ -98,13 +98,11 @@ ScrollPage {
                     onClicked: root.choose(rows.imageKey)
                 }
 
-                Text {
+                ShellText {
                     width: parent.width - chooseButton.width - Style.bar.spacing
                     anchors.verticalCenter: parent.verticalCenter
                     text: rows.image.split("/").pop()
-                    textFormat: Text.PlainText
                     color: Colors.text.muted
-                    font.family: Style.text.font
                     font.pixelSize: Style.text.smallSize
                     elide: Text.ElideMiddle
                 }
@@ -278,13 +276,12 @@ ScrollPage {
                         onMoved: position => LockLook.set("dim", Math.round(position * Style.lock.dimMost * 20) / 20)
                     }
 
-                    Text {
+                    ShellText {
                         width: Style.settings.labelWidth
                         anchors.verticalCenter: parent.verticalCenter
                         horizontalAlignment: Text.AlignRight
                         text: Math.round(LockLook.dim * 100) + "%"
                         color: Colors.text.muted
-                        font.family: Style.text.font
                         font.pixelSize: Style.text.smallSize
                     }
                 }

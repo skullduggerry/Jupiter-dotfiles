@@ -33,6 +33,7 @@ TextButton 1.0 TextButton.qml
 TogglesPanel 1.0 TogglesPanel.qml
 ToggleTile 1.0 ToggleTile.qml
 TrackSeek 1.0 TrackSeek.qml
+ViewerCount 1.0 ViewerCount.qml
 VolumeRow 1.0 VolumeRow.qml
 WallpaperCard 1.0 WallpaperCard.qml
 WifiPanel 1.0 WifiPanel.qml

@@ -32,12 +32,9 @@ Rectangle {
         }
     }
 
-    Text {
+    ShellText {
         text: Volume.label(root.node)
-        textFormat: Text.PlainText
         color: root.inUse ? Colors.text.base : Colors.text.muted
-        font.family: Style.text.font
-        font.pixelSize: Style.text.size
         elide: Text.ElideRight
 
         anchors {
@@ -49,12 +46,11 @@ Rectangle {
         }
     }
 
-    Text {
+    ShellText {
         id: kind
 
         text: Volume.kind(root.node)
         color: Colors.text.muted
-        font.family: Style.text.font
         font.pixelSize: Style.text.smallSize
 
         anchors {

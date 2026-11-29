@@ -106,14 +106,12 @@ Item {
     implicitWidth: root.span * root.unit - Style.widgets.spacing
     implicitHeight: root.depth * root.unit - Style.widgets.spacing
 
-    Text {
+    ShellText {
         width: (root.span - root.extras.length) * root.unit - Style.bar.spacing
         height: root.unit - Style.widgets.spacing
         verticalAlignment: Text.AlignVCenter
         text: root.caption !== "" ? root.caption : "Shaded keys are part of a shortcut"
         color: root.caption !== "" ? Colors.text.base : Colors.text.muted
-        font.family: Style.text.font
-        font.pixelSize: Style.text.size
         elide: Text.ElideRight
     }
 
@@ -147,7 +145,7 @@ Item {
                     model: cap.legend
 
                     // Shift's character is muted, over the key's own.
-                    delegate: Text {
+                    delegate: ShellText {
                         id: line
 
                         required property string modelData
@@ -157,7 +155,6 @@ Item {
                         horizontalAlignment: Text.AlignHCenter
                         text: line.modelData
                         color: cap.lit ? Colors.text.inverted : cap.bound && line.index === cap.legend.length - 1 ? Colors.text.base : Colors.text.muted
-                        font.family: Style.text.font
                         font.pixelSize: Style.text.smallSize
                         height: (cap.height - Style.widgets.spacing) / cap.legend.length
                         verticalAlignment: Text.AlignVCenter

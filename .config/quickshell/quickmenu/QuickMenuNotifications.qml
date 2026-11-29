@@ -57,13 +57,11 @@ RingList {
 
         list: root
 
-        Text {
+        ShellText {
             text: entry.modelData.summary !== "" ? entry.modelData.summary : entry.modelData.appName
-            textFormat: Text.PlainText
             color: entry.tint(Colors.text.base)
             // Explicit, so that the left's mirroring keeps it at the hub.
             horizontalAlignment: Text.AlignLeft
-            font.family: Style.text.font
             font.pixelSize: Style.text.smallSize
             elide: Text.ElideRight
             maximumLineCount: 1
@@ -77,14 +75,12 @@ RingList {
             }
         }
 
-        Text {
+        ShellText {
             id: app
 
             width: Math.min(implicitWidth, entry.width / 3)
             text: entry.modelData.appName
-            textFormat: Text.PlainText
             color: entry.modelData.urgency === NotificationUrgency.Critical ? Colors.notification.urgent : entry.tint(Colors.text.muted)
-            font.family: Style.text.font
             font.pixelSize: Style.text.smallSize
             elide: Text.ElideRight
 

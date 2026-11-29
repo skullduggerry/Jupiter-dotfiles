@@ -1,3 +1,5 @@
+local state = require("modules.state")
+
 hl.config({
 	general = {
 		gaps_in = 4,
@@ -38,13 +40,9 @@ hl.config({
 -- .config/quickshell/services/HyprBlur.qml): its size in place of the 6
 -- above, the variant (Hyprland 0.57's, Kawase by default) and the variants'
 -- options, with the glass colours taken from the theme.
-local state = os.getenv("XDG_STATE_HOME")
-if state == nil or state == "" then
-	state = (os.getenv("HOME") or "") .. "/.local/state"
-end
-local ok, kept = pcall(dofile, state .. "/quickshell/blur.lua")
-if ok and type(kept) == "table" then
-	hl.config({ decoration = { blur = kept } })
+local blur = state.kept("blur.lua")
+if blur then
+	hl.config({ decoration = { blur = blur } })
 end
 
 -- Ignore apps asking to be maximized, as kitty does whenever its last window
@@ -55,23 +53,19 @@ hl.window_rule({
 	suppress_event = "maximize",
 })
 
-hl.layer_rule({ name = "qs-bar-blur", match = { namespace = "^quickshell:bar$" }, blur = true, ignore_alpha = 0.05 })
+-- The shell's glass, blurred down to its least tint as the popups' is above:
+-- the bar, the dropdowns and every popup (a layer named …-popup).
 hl.layer_rule({
-	name = "qs-overview-blur",
-	match = { namespace = "^quickshell:overview$" },
+	name = "qs-glass-blur",
+	match = { namespace = "^quickshell:(bar|dropdown|.*-popup)$" },
 	blur = true,
-	no_anim = true,
+	ignore_alpha = 0.05,
 })
+-- What covers the screen blurs it and moves by itself: the overview, the
+-- shortcuts and the quick menu (the launcher too).
 hl.layer_rule({
-	name = "qs-shortcuts-blur",
-	match = { namespace = "^quickshell:shortcuts$" },
-	blur = true,
-	no_anim = true,
-})
--- The quick menu (the launcher too) blurs the screen and moves by itself.
-hl.layer_rule({
-	name = "qs-quickmenu-blur",
-	match = { namespace = "^quickshell:quickmenu$" },
+	name = "qs-overlay-blur",
+	match = { namespace = "^quickshell:(overview|shortcuts|quickmenu)$" },
 	blur = true,
 	no_anim = true,
 })
@@ -81,27 +75,15 @@ hl.layer_rule({
 	match = { namespace = "^quickshell:cursorfinder$" },
 	no_anim = true,
 })
-hl.layer_rule({
-	name = "qs-popup-blur",
-	match = { namespace = "^quickshell:.*-popup$" },
-	blur = true,
-	ignore_alpha = 0.05,
-})
-hl.layer_rule({
-	name = "qs-dropdown-blur",
-	match = { namespace = "^quickshell:dropdown$" },
-	blur = true,
-	ignore_alpha = 0.05,
-})
 -- Dropdowns set to Swoosh in the shell's Settings app (Appearance → Style)
 -- move by themselves, so Hyprland's fade stays off them. The shell switches
 -- this rule live and keeps the choice in dropdowns.lua for the next load.
-local swooshKept, dropdowns = pcall(dofile, state .. "/quickshell/dropdowns.lua")
+local dropdowns = state.kept("dropdowns.lua")
 hl.layer_rule({
 	name = "qs-dropdown-swoosh",
 	match = { namespace = "^quickshell:(dropdown|.*-popup)$" },
 	no_anim = true,
-	enabled = swooshKept and type(dropdowns) == "table" and dropdowns.swoosh == true,
+	enabled = dropdowns ~= nil and dropdowns.swoosh == true,
 })
 -- The OSD and the toasts are not dropdowns: they keep the fade either way.
 hl.layer_rule({

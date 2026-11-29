@@ -73,16 +73,14 @@ PanelFrame {
             right: parent.right
         }
 
-        Text {
+        ShellText {
             id: statusLabel
 
             anchors.bottom: parent.bottom
             width: parent.width
             visible: root.statusText !== ""
             text: root.statusText
-            textFormat: Text.PlainText
             color: Shelf.error !== "" ? Colors.status.error : Colors.text.muted
-            font.family: Style.text.font
             font.pixelSize: Style.text.smallSize
             wrapMode: Text.Wrap
         }
@@ -176,11 +174,8 @@ PanelFrame {
                 }
             }
 
-            Text {
+            ShellText {
                 text: item.firstLine !== "" ? item.firstLine : item.fileName
-                textFormat: Text.PlainText
-                color: Colors.text.base
-                font.family: Style.text.font
                 font.pixelSize: Style.text.smallSize
                 elide: Text.ElideRight
                 maximumLineCount: 1
@@ -210,13 +205,10 @@ PanelFrame {
         }
     }
 
-    Text {
+    ShellText {
         anchors.centerIn: itemList
         visible: itemList.count === 0
         text: "Nothing here yet..."
-        textFormat: Text.PlainText
         color: Colors.text.muted
-        font.family: Style.text.font
-        font.pixelSize: Style.text.size
     }
 }

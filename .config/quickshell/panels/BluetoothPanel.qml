@@ -34,11 +34,10 @@ PanelFrame {
             root.adapter.discovering = false;
     }
     trailing: [
-        Text {
+        ShellText {
             visible: root.powered && root.adapter.discovering
             text: "Searching…"
             color: Colors.text.muted
-            font.family: Style.text.font
             font.pixelSize: Style.text.smallSize
         },
         TextButton {
@@ -116,12 +115,8 @@ PanelFrame {
                 }
             }
 
-            Text {
+            ShellText {
                 text: row.modelData.name + (row.modelData.connected && row.modelData.batteryAvailable ? "  " + Math.round(row.modelData.battery * 100) + "%" : "")
-                textFormat: Text.PlainText
-                color: Colors.text.base
-                font.family: Style.text.font
-                font.pixelSize: Style.text.size
                 elide: Text.ElideRight
 
                 anchors {
@@ -143,11 +138,10 @@ PanelFrame {
                     verticalCenter: parent.verticalCenter
                 }
 
-                Text {
+                ShellText {
                     visible: row.busy
                     text: row.modelData.pairing ? "Pairing…" : "…"
                     color: Colors.text.muted
-                    font.family: Style.text.font
                     font.pixelSize: Style.text.smallSize
                 }
 
@@ -187,7 +181,7 @@ PanelFrame {
         }
     }
 
-    Text {
+    ShellText {
         anchors.centerIn: deviceList
         visible: deviceList.count === 0
         text: {
@@ -200,7 +194,5 @@ PanelFrame {
             return root.adapter.discovering ? "Searching for devices…" : "No devices found";
         }
         color: Colors.text.muted
-        font.family: Style.text.font
-        font.pixelSize: Style.text.size
     }
 }

@@ -60,7 +60,7 @@ Item {
         }
     }
 
-    Text {
+    ShellText {
         id: label
 
         visible: root.showLabel
@@ -70,10 +70,8 @@ Item {
         scale: Math.min(1, root.room / label.width)
         // Asked again, by its name: the centre says what to do.
         text: (root.item.short ?? "") + (root.confirming ? "?" : "")
-        textFormat: Text.PlainText
         // Muted text fails WCAG AA over a bright wallpaper's glass.
         color: root.confirming && root.item.danger === true ? Colors.power.danger : root.dimmed ? Colors.icon.disabled : Colors.text.base
-        font.family: Style.text.font
         font.pixelSize: Style.text.smallSize
         horizontalAlignment: Text.AlignHCenter
         wrapMode: Text.WordWrap

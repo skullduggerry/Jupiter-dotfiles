@@ -95,15 +95,12 @@ Item {
         }
     }
 
-    Text {
+    ShellText {
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.verticalCenter: grid.verticalCenter
         visible: grid.count === 0
         text: "No wallpapers in " + (WallpaperService.category === "" ? "~/Wallpapers" : WallpaperService.category) + " yet"
-        textFormat: Text.PlainText
         color: Colors.text.muted
-        font.family: Style.text.font
-        font.pixelSize: Style.text.size
     }
 
     // Where a pick goes on the left and the import on the right, or the
@@ -149,12 +146,10 @@ Item {
             anchors.right: parent.right
             anchors.bottom: parent.bottom
 
-            Text {
+            ShellText {
                 anchors.verticalCenter: parent.verticalCenter
                 text: WallpaperService.error
-                textFormat: Text.PlainText
                 color: Colors.status.error
-                font.family: Style.text.font
                 font.pixelSize: Style.text.smallSize
             }
 

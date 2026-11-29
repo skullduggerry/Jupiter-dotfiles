@@ -13,10 +13,9 @@ Item {
 
     height: Style.popup.itemHeight
 
-    Text {
+    ShellText {
         text: root.text
         color: Colors.text.muted
-        font.family: Style.text.font
         font.pixelSize: Style.text.smallSize
         elide: Text.ElideRight
 

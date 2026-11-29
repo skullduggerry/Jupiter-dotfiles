@@ -72,11 +72,9 @@ WidgetPopup {
                 }
             }
 
-            Text {
+            ShellText {
                 text: "Back"
                 color: Colors.text.muted
-                font.family: Style.text.font
-                font.pixelSize: Style.text.size
 
                 anchors {
                     left: backIcon.right
@@ -123,13 +121,11 @@ WidgetPopup {
             }
         }
 
-        Text {
+        ShellText {
             anchors.centerIn: parent
             visible: entries.count === 0
             text: "No menu entries"
             color: Colors.text.muted
-            font.family: Style.text.font
-            font.pixelSize: Style.text.size
         }
     }
 }

@@ -12,13 +12,11 @@ Item {
     // Its text's colour, which a host may fade.
     property color color: Colors.text.base
 
-    Text {
+    ShellText {
         text: root.clipboard.label(root.line)
-        textFormat: Text.PlainText
         color: root.color
         // Explicit, so that a mirrored host turns it round.
         horizontalAlignment: Text.AlignLeft
-        font.family: Style.text.font
         font.pixelSize: Style.text.smallSize
         elide: Text.ElideRight
         maximumLineCount: 1

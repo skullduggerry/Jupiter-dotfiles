@@ -35,25 +35,18 @@ Item {
             verticalCenter: parent.verticalCenter
         }
 
-        Text {
+        ShellText {
             id: title
 
             width: Math.min(implicitWidth, root.trackWidth)
             text: root.player?.trackTitle ?? ""
-            textFormat: Text.PlainText
-            color: Colors.text.base
-            font.family: Style.text.font
-            font.pixelSize: Style.text.size
             elide: Text.ElideRight
         }
 
-        Text {
+        ShellText {
             visible: root.player !== null && root.player.trackArtist !== "" && title.implicitWidth + track.spacing + implicitWidth <= root.trackWidth
             text: "· " + (root.player?.trackArtist ?? "")
-            textFormat: Text.PlainText
             color: Colors.text.muted
-            font.family: Style.text.font
-            font.pixelSize: Style.text.size
         }
     }
 

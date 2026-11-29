@@ -74,13 +74,10 @@ Item {
                 spacing: Style.widgets.spacing
             }
 
-            Text {
+            ShellText {
                 anchors.left: leadingRow.right
                 anchors.verticalCenter: parent.verticalCenter
                 text: root.title
-                color: Colors.text.base
-                font.family: Style.text.font
-                font.pixelSize: Style.text.size
             }
 
             Row {

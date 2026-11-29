@@ -609,24 +609,18 @@ ScrollPage {
                         anchors.centerIn: parent
                         width: parent.width - Style.widgets.padding * 2
 
-                        Text {
+                        ShellText {
                             width: parent.width
                             horizontalAlignment: Text.AlignHCenter
                             text: tile.modelData.name
-                            textFormat: Text.PlainText
-                            color: Colors.text.base
-                            font.family: Style.text.font
-                            font.pixelSize: Style.text.size
                             elide: Text.ElideRight
                         }
 
-                        Text {
+                        ShellText {
                             width: parent.width
                             horizontalAlignment: Text.AlignHCenter
                             text: tile.modelData.model || ""
-                            textFormat: Text.PlainText
                             color: Colors.text.muted
-                            font.family: Style.text.font
                             font.pixelSize: Style.text.smallSize
                             elide: Text.ElideRight
                         }
@@ -663,12 +657,10 @@ ScrollPage {
             }
         }
 
-        Text {
+        ShellText {
             width: root.columnWidth
             text: root.enabledMonitors.length > 1 ? "Drag a display to move it; click one to change it below." : "Click the display to change it below."
-            textFormat: Text.PlainText
             color: Colors.text.muted
-            font.family: Style.text.font
             font.pixelSize: Style.text.smallSize
             wrapMode: Text.Wrap
         }
@@ -815,7 +807,7 @@ ScrollPage {
                 width: parent.width
                 height: Style.popup.itemHeight
 
-                Text {
+                ShellText {
                     text: {
                         if (DisplayChange.waiting)
                             return "Keep current settings? Resetting in:" + DisplayChange.secondsLeft + " s";
@@ -828,9 +820,7 @@ ScrollPage {
 
                         return root.keptRule !== null ? "Settings saved" : "Set to default";
                     }
-                    textFormat: Text.PlainText
                     color: DisplayChange.error !== "" && !DisplayChange.waiting ? Colors.status.error : Colors.text.muted
-                    font.family: Style.text.font
                     font.pixelSize: Style.text.smallSize
                     elide: Text.ElideRight
 
@@ -956,14 +946,12 @@ ScrollPage {
                         onMoved: position => QuickToggles.setNightLightTemperature(Math.round((QuickToggles.nightLightCoolest - position * (QuickToggles.nightLightCoolest - QuickToggles.nightLightWarmest)) / 100) * 100)
                     }
 
-                    Text {
+                    ShellText {
                         width: Style.settings.labelWidth
                         anchors.verticalCenter: parent.verticalCenter
                         horizontalAlignment: Text.AlignRight
                         text: QuickToggles.nightLightTemperature + " K"
-                        textFormat: Text.PlainText
                         color: Colors.text.muted
-                        font.family: Style.text.font
                         font.pixelSize: Style.text.smallSize
                     }
                 }
